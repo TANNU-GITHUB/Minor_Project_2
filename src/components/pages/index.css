@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap');
+
+@theme {
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* CRITICAL: The body must be transparent so the waves show through! */
+  background-color: transparent; 
+  color: white;
+}
+
+/* =========================================================
+   THE 3D NEON FLUID WAVES
+   ========================================================= */
+.neon-bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -50; /* Forces it to the absolute bottom layer */
+  background-color: #030008; /* Deep dark space background */
+  overflow: hidden;
+}
+
+/* The Glowing Blobs */
+.neon-blob {
+  position: absolute;
+  filter: blur(100px); /* This turns solid shapes into fluid light */
+  opacity: 0.85;
+  animation: floatWaves 20s infinite alternate ease-in-out;
+}
+
+/* Wave 1: Bright Cyan & Blue */
+.blob-1 {
+  width: 80vw;
+  height: 80vh;
+  background: linear-gradient(135deg, #036c74, #011b62);
+  bottom: -30vh;
+  left: -10vw;
+  border-radius: 40% 60% 70% 30%;
+  animation-duration: 25s;
+}
+
+/* Wave 2: Deep Purple & Magenta */
+.blob-2 {
+  width: 90vw;
+  height: 90vh;
+  background: linear-gradient(135deg, #4a048b, #74023b);
+  bottom: -40vh;
+  right: -20vw;
+  border-radius: 60% 40% 30% 70%;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+/* Wave 3: Glowing Aqua Highlight */
+.blob-3 {
+  width: 70vw;
+  height: 70vh;
+  background: linear-gradient(135deg, #036974, #073682);
+  bottom: -20vh;
+  left: 20vw;
+  border-radius: 50% 50% 40% 60%;
+  animation-duration: 28s;
+}
+
+/* This makes them slowly rise, fall, and morph */
+@keyframes floatWaves {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate(5vw, -5vh) rotate(5deg) scale(1.05); }
+  66% { transform: translate(-5vw, -8vh) rotate(-5deg) scale(0.95); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
